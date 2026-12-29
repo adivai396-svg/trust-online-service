@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trust Online Service</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#071126;color:white}
+header{background:#101e42;padding:18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.brand{font-size:17px;font-weight:bold}
+.menu{background:#087bff;color:white;border:0;padding:10px 15px;border-radius:9px;font-size:20px}
+.balance{background:linear-gradient(120deg,#087bff,#ff8500);margin:20px;padding:25px;border-radius:22px}
+.balance h1{font-size:34px;margin:15px 0}
+.btn{background:white;color:#f45b00;border:0;padding:13px 22px;border-radius:30px;font-weight:bold}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px}
+.quick button{background:#10234b;color:#1684ff;border:1px solid #193d70;border-radius:15px;padding:16px 3px;font-size:22px}
+.quick span{display:block;color:white;font-size:12px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px}
+.stat{background:#102044;border:1px solid #16416e;border-radius:15px;padding:18px 5px;text-align:center}
+.stat b{font-size:25px;color:#1684ff}
+.stat small{display:block;color:#aaa;margin-top:8px}
+h2{font-size:19px;margin:25px 20px 15px}
+.services{padding:0 15px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.service{background:#102044;border:1px solid #1a3762;border-radius:15px;padding:18px 12px;color:white;text-align:left}
+.service strong{display:block;margin-bottom:8px;color:#1684ff;font-size:15px}
+.service small{color:#aaa}
+.transactions{margin:15px;background:#102044;border-radius:15px;padding:15px}
+.transaction{padding:15px 5px;border-bottom:1px solid #244065;display:flex;justify-content:space-between}
+.amount{color:#ff9a16;font-weight:bold}
+nav{display:none;position:fixed;inset:0 20% 0 0;background:#101e42;z-index:10;padding:20px;overflow:auto}
+nav button{display:block;width:100%;text-align:left;padding:16px 5px;background:none;color:white;border:0;border-bottom:1px solid #25385c;font-size:16px}
+footer{text-align:center;color:#8998b3;padding:30px 10px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<button class="menu" onclick="toggleMenu()">☰</button>
+<div class="brand">TRUST ONLINE SERVICE</div>
+<div>👤</div>
+</header>
+
+<nav id="nav">
+<button onclick="toggleMenu()">✕ বন্ধ করুন</button>
+<h2>MAIN MENU</h2>
+<button onclick="home()">🏠 ড্যাশবোর্ড</button>
+<button onclick="showService('প্রোফাইল')">👤 প্রোফাইল</button>
+<button onclick="showService('ব্যালেন্স রিচার্জ')">💳 ব্যালেন্স রিচার্জ</button>
+<button onclick="showService('লেনদেন')">🔄 সকল ট্রানজেকশন</button>
+<button onclick="showService('সাইন কপি অর্ডার')">✎ সাইন কপি অর্ডার</button>
+<button onclick="showService('NID PDF অর্ডার')">📄 NID PDF অর্ডার</button>
+<button onclick="showService('ফাইল অর্ডার')">📁 ফাইল অর্ডার</button>
+<button onclick="showService('অর্ডার হিস্ট্রি')">🕘 অর্ডার হিস্ট্রি</button>
+<button onclick="showService('সাপোর্ট সেন্টার')">🎧 সাপোর্ট সেন্টার</button>
+</nav>
+
+<section class="balance">
+<small>আপনার বর্তমান ব্যালেন্স</small>
+<h1>৳ 0.00</h1>
+<p>স্বাগতম, Trust Online Service</p><br>
+<button class="btn" onclick="showService('ব্যালেন্স রিচার্জ')">＋ রিচার্জ</button>
+</section>
+
+<div class="quick">
+<button onclick="showService('রিচার্জ')">💳<span>রিচার্জ</span></button>
+<button onclick="showService('ট্রানজেকশন')">🔄<span>লেনদেন</span></button>
+<button onclick="showService('হিস্ট্রি')">🕘<span>হিস্ট্রি</span></button>
+<button onclick="showService('প্রোফাইল')">👤<span>প্রোফাইল</span></button>
+</div>
+
+<div class="stats">
+<div class="stat"><b>0</b><small>আজকের</small></div>
+<div class="stat"><b style="color:#ff9800">0</b><small>পেন্ডিং</small></div>
+<div class="stat"><b style="color:#08c99b">0</b><small>কমপ্লিট</small></div>
+</div>
+
+<h2>⚡ আমাদের সার্ভিসসমূহ</h2>
+<div class="services">
+<button class="service" onclick="showService('সাইন টু সার্ভার কপি')"><strong>▣ সাইন টু সার্ভার কপি</strong><small>অনলাইন সার্ভিস</small></button>
+<button class="service" onclick="showService('স্মার্ট কার্ড')"><strong>▤ স্মার্ট কার্ড</strong><small>তথ্য সহায়তা</small></button>
+<button class="service" onclick="showService('ভূমি সেবা')"><strong>⌖ ভূমি সেবা</strong><small>ভূমি সংক্রান্ত সহায়তা</small></button>
+<button class="service" onclick="showService('সুরক্ষা ভ্যাকসিন')"><strong>✚ সুরক্ষা ভ্যাকসিন</strong><small>তথ্য সহায়তা</small></button>
+<button class="service" onclick="showService('সাইন কপি অর্ডার')"><strong>✎ সাইন কপি অর্ডার</strong><small>ম্যানুয়াল অর্ডার</small></button>
+<button class="service" onclick="showService('NID PDF অর্ডার')"><strong>▣ NID PDF অর্ডার</strong><small>অনুমোদিত সেবা</small></button>
+<button class="service" onclick="showService('চেক অর্ডার')"><strong>✉ চেক অর্ডার</strong><small>সার্ভিস অর্ডার</small></button>
+<button class="service" onclick="showService('ফাইল অর্ডার')"><strong>📁 ফাইল অর্ডার</strong><small>ফাইল সংক্রান্ত সেবা</small></button>
+</div>
+
+<h2>সাম্প্রতিক ট্রানজেকশন</h2>
+<div class="transactions">
+<div class="transaction"><span>কোনো লেনদেন নেই</span><span class="amount">৳ 0.00</span></div>
+</div>
+
+<footer>
+Trust Online Service | Official Community<br>
+© 2026 All Rights Reserved
+</footer>
+
+<script>
+function toggleMenu(){
+let n=document.getElementById('nav');
+n.style.display=n.style.display==='block'?'none':'block';
+}
+function showService(name){
+alert(name+' বিভাগটি নির্বাচিত হয়েছে। এটি ডেমো সংস্করণ।');
+document.getElementById('nav').style.display='none';
+}
+function home(){
+document.getElementById('nav').style.display='none';
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
