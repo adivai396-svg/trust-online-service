@@ -7,109 +7,132 @@
 <title>Trust Online Service</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#071126;color:white}
-header{background:#101e42;padding:18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-.brand{font-size:17px;font-weight:bold}
-.menu{background:#087bff;color:white;border:0;padding:10px 15px;border-radius:9px;font-size:20px}
-.balance{background:linear-gradient(120deg,#087bff,#ff8500);margin:20px;padding:25px;border-radius:22px}
-.balance h1{font-size:34px;margin:15px 0}
-.btn{background:white;color:#f45b00;border:0;padding:13px 22px;border-radius:30px;font-weight:bold}
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px}
-.quick button{background:#10234b;color:#1684ff;border:1px solid #193d70;border-radius:15px;padding:16px 3px;font-size:22px}
-.quick span{display:block;color:white;font-size:12px;margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px}
-.stat{background:#102044;border:1px solid #16416e;border-radius:15px;padding:18px 5px;text-align:center}
-.stat b{font-size:25px;color:#1684ff}
-.stat small{display:block;color:#aaa;margin-top:8px}
-h2{font-size:19px;margin:25px 20px 15px}
-.services{padding:0 15px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.service{background:#102044;border:1px solid #1a3762;border-radius:15px;padding:18px 12px;color:white;text-align:left}
-.service strong{display:block;margin-bottom:8px;color:#1684ff;font-size:15px}
-.service small{color:#aaa}
-.transactions{margin:15px;background:#102044;border-radius:15px;padding:15px}
-.transaction{padding:15px 5px;border-bottom:1px solid #244065;display:flex;justify-content:space-between}
-.amount{color:#ff9a16;font-weight:bold}
-nav{display:none;position:fixed;inset:0 20% 0 0;background:#101e42;z-index:10;padding:20px;overflow:auto}
-nav button{display:block;width:100%;text-align:left;padding:16px 5px;background:none;color:white;border:0;border-bottom:1px solid #25385c;font-size:16px}
-footer{text-align:center;color:#8998b3;padding:30px 10px;font-size:13px}
+body{font-family:Arial,sans-serif;background:#071426;color:white}
+header{background:#102b4c;padding:20px;text-align:center;border-bottom:3px solid #ff922e}
+header h2{color:#ff922e}
+header p{font-size:12px;margin-top:7px;color:#ddd}
+main{max-width:600px;margin:auto;padding:18px}
+.hero{text-align:center;padding:30px 10px}
+.logo{background:#ff922e;color:#071426;width:75px;height:75px;border-radius:20px;display:grid;place-items:center;font-size:40px;font-weight:bold;margin:auto auto 15px}
+.hero h1{font-size:23px;color:#ff922e}
+.hero p{color:#bdc9d9;margin-top:10px}
+.card{background:#102642;border:1px solid #24476c;border-radius:14px;padding:20px;margin-bottom:18px}
+.card h3{color:#ff922e;margin-bottom:15px}
+input{width:100%;padding:13px;margin:7px 0;background:#071426;border:1px solid #45617e;border-radius:8px;color:white;font-size:15px}
+button{width:100%;padding:13px;border:0;border-radius:8px;background:#ff922e;color:#071426;font-size:16px;font-weight:bold;margin-top:10px}
+.link{color:#ff922e;cursor:pointer;text-align:center;margin-top:15px;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{background:#183656;border-radius:10px;padding:20px 8px;text-align:center;font-size:14px}
+.service b{display:block;font-size:27px;margin-bottom:9px}
+.balance{font-size:28px;color:#ff922e;margin-top:10px}
+.hidden{display:none}
+footer{text-align:center;color:#aab8ca;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
-<button class="menu" onclick="toggleMenu()">☰</button>
-<div class="brand">TRUST ONLINE SERVICE</div>
-<div>👤</div>
+<h2>TRUST ONLINE SERVICE</h2>
+<p>OFFICIAL COMMUNITY</p>
 </header>
 
-<nav id="nav">
-<button onclick="toggleMenu()">✕ বন্ধ করুন</button>
-<h2>MAIN MENU</h2>
-<button onclick="home()">🏠 ড্যাশবোর্ড</button>
-<button onclick="showService('প্রোফাইল')">👤 প্রোফাইল</button>
-<button onclick="showService('ব্যালেন্স রিচার্জ')">💳 ব্যালেন্স রিচার্জ</button>
-<button onclick="showService('লেনদেন')">🔄 সকল ট্রানজেকশন</button>
-<button onclick="showService('সাইন কপি অর্ডার')">✎ সাইন কপি অর্ডার</button>
-<button onclick="showService('NID PDF অর্ডার')">📄 NID PDF অর্ডার</button>
-<button onclick="showService('ফাইল অর্ডার')">📁 ফাইল অর্ডার</button>
-<button onclick="showService('অর্ডার হিস্ট্রি')">🕘 অর্ডার হিস্ট্রি</button>
-<button onclick="showService('সাপোর্ট সেন্টার')">🎧 সাপোর্ট সেন্টার</button>
-</nav>
+<main>
 
-<section class="balance">
-<small>আপনার বর্তমান ব্যালেন্স</small>
-<h1>৳ 0.00</h1>
-<p>স্বাগতম, Trust Online Service</p><br>
-<button class="btn" onclick="showService('ব্যালেন্স রিচার্জ')">＋ রিচার্জ</button>
+<section class="hero">
+<div class="logo">T</div>
+<h1>TRUST ONLINE SERVICE</h1>
+<p>আপনার বিশ্বস্ত অনলাইন সেবা কেন্দ্র</p>
 </section>
 
-<div class="quick">
-<button onclick="showService('রিচার্জ')">💳<span>রিচার্জ</span></button>
-<button onclick="showService('ট্রানজেকশন')">🔄<span>লেনদেন</span></button>
-<button onclick="showService('হিস্ট্রি')">🕘<span>হিস্ট্রি</span></button>
-<button onclick="showService('প্রোফাইল')">👤<span>প্রোফাইল</span></button>
+<div class="card" id="login">
+<h3>🔐 ইউজার লগইন</h3>
+<input id="phone" placeholder="মোবাইল নম্বর">
+<input id="password" type="password" placeholder="পাসওয়ার্ড">
+<button onclick="loginUser()">লগইন করুন</button>
+<p class="link" onclick="showRegister()">নতুন অ্যাকাউন্ট তৈরি করুন</p>
 </div>
 
-<div class="stats">
-<div class="stat"><b>0</b><small>আজকের</small></div>
-<div class="stat"><b style="color:#ff9800">0</b><small>পেন্ডিং</small></div>
-<div class="stat"><b style="color:#08c99b">0</b><small>কমপ্লিট</small></div>
+<div class="card hidden" id="register">
+<h3>নতুন অ্যাকাউন্ট</h3>
+<input id="name" placeholder="আপনার পূর্ণ নাম">
+<input id="newPhone" placeholder="মোবাইল নম্বর">
+<input id="newPassword" type="password" placeholder="পাসওয়ার্ড">
+<button onclick="registerUser()">রেজিস্ট্রেশন করুন</button>
+<p class="link" onclick="showLogin()">লগইন পেজে ফিরুন</p>
 </div>
 
-<h2>⚡ আমাদের সার্ভিসসমূহ</h2>
-<div class="services">
-<button class="service" onclick="showService('সাইন টু সার্ভার কপি')"><strong>▣ সাইন টু সার্ভার কপি</strong><small>অনলাইন সার্ভিস</small></button>
-<button class="service" onclick="showService('স্মার্ট কার্ড')"><strong>▤ স্মার্ট কার্ড</strong><small>তথ্য সহায়তা</small></button>
-<button class="service" onclick="showService('ভূমি সেবা')"><strong>⌖ ভূমি সেবা</strong><small>ভূমি সংক্রান্ত সহায়তা</small></button>
-<button class="service" onclick="showService('সুরক্ষা ভ্যাকসিন')"><strong>✚ সুরক্ষা ভ্যাকসিন</strong><small>তথ্য সহায়তা</small></button>
-<button class="service" onclick="showService('সাইন কপি অর্ডার')"><strong>✎ সাইন কপি অর্ডার</strong><small>ম্যানুয়াল অর্ডার</small></button>
-<button class="service" onclick="showService('NID PDF অর্ডার')"><strong>▣ NID PDF অর্ডার</strong><small>অনুমোদিত সেবা</small></button>
-<button class="service" onclick="showService('চেক অর্ডার')"><strong>✉ চেক অর্ডার</strong><small>সার্ভিস অর্ডার</small></button>
-<button class="service" onclick="showService('ফাইল অর্ডার')"><strong>📁 ফাইল অর্ডার</strong><small>ফাইল সংক্রান্ত সেবা</small></button>
+<div class="hidden" id="dashboard">
+<div class="card">
+<h3>স্বাগতম <span id="welcome"></span></h3>
+<p>আপনার অ্যাকাউন্ট ড্যাশবোর্ড</p>
+<p>বর্তমান ব্যালেন্স</p>
+<div class="balance">৳ 0.00</div>
+<button onclick="alert('রিচার্জ ব্যবস্থা শিগগিরই চালু হবে')">ব্যালেন্স রিচার্জ</button>
+<button onclick="logout()">লগআউট</button>
+</div>
 </div>
 
-<h2>সাম্প্রতিক ট্রানজেকশন</h2>
-<div class="transactions">
-<div class="transaction"><span>কোনো লেনদেন নেই</span><span class="amount">৳ 0.00</span></div>
+<div class="card">
+<h3>আমাদের সার্ভিসসমূহ</h3>
+<div class="grid">
+<div class="service"><b>🪪</b>এনআইডি সেবা</div>
+<div class="service"><b>📄</b>এনআইডি PDF</div>
+<div class="service"><b>✍️</b>তথ্য সংশোধন</div>
+<div class="service"><b>📱</b>মোবাইল সেবা</div>
+<div class="service"><b>🔐</b>অ্যাকাউন্ট সেবা</div>
+<div class="service"><b>🌐</b>অনলাইন আবেদন</div>
 </div>
+</div>
+
+<div class="card">
+<h3>যোগাযোগ করুন</h3>
+<p>WhatsApp: 01341368623</p>
+</div>
+
+</main>
 
 <footer>
-Trust Online Service | Official Community<br>
-© 2026 All Rights Reserved
+TRUST ONLINE SERVICE | OFFICIAL COMMUNITY
+<p style="margin-top:8px">বিশ্বস্ততা আমাদের অঙ্গীকার</p>
 </footer>
 
 <script>
-function toggleMenu(){
-let n=document.getElementById('nav');
-n.style.display=n.style.display==='block'?'none':'block';
+function showRegister(){
+document.getElementById('login').classList.add('hidden');
+document.getElementById('register').classList.remove('hidden');
 }
-function showService(name){
-alert(name+' বিভাগটি নির্বাচিত হয়েছে। এটি ডেমো সংস্করণ।');
-document.getElementById('nav').style.display='none';
+function showLogin(){
+document.getElementById('register').classList.add('hidden');
+document.getElementById('login').classList.remove('hidden');
 }
-function home(){
-document.getElementById('nav').style.display='none';
-window.scrollTo(0,0);
+function registerUser(){
+let n=document.getElementById('name').value.trim();
+let p=document.getElementById('newPhone').value.trim();
+let s=document.getElementById('newPassword').value;
+if(!n||!p||!s){alert('সব তথ্য পূরণ করুন');return}
+if(s.length<6){alert('কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন');return}
+let u=JSON.parse(localStorage.getItem('trustUsers')||'{}');
+if(u[p]){alert('এই নম্বরে অ্যাকাউন্ট আছে');return}
+u[p]={name:n,password:s};
+localStorage.setItem('trustUsers',JSON.stringify(u));
+alert('রেজিস্ট্রেশন সম্পন্ন হয়েছে');
+showLogin();
+}
+function loginUser(){
+let p=document.getElementById('phone').value.trim();
+let s=document.getElementById('password').value;
+let u=JSON.parse(localStorage.getItem('trustUsers')||'{}');
+if(u[p]&&u[p].password===s){
+document.getElementById('login').classList.add('hidden');
+document.getElementById('dashboard').classList.remove('hidden');
+document.getElementById('welcome').textContent=u[p].name;
+}else{alert('মোবাইল নম্বর অথবা পাসওয়ার্ড ভুল')}
+}
+function logout(){
+document.getElementById('dashboard').classList.add('hidden');
+document.getElementById('login').classList.remove('hidden');
 }
 </script>
+
 </body>
 </html>
